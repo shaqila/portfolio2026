@@ -1,83 +1,76 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+
+// Newsreader: editorial serif for headlines, suits long-form case studies.
+// IBM Plex Sans: engineered but warm, readable body text.
+// IBM Plex Mono: only for pipeline/data labels, never headlines.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+const plexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
+const description =
+  "AI engineer building production agents for operations teams, with a strong frontend background in Next.js, React and Angular.";
 
 export const metadata: Metadata = {
   title: {
-    default: "Erbeliza — Creative Developer",
-    template: "%s | Erbeliza",
+    default: "Shaqila Erbeliza, AI Engineer",
+    template: "%s | Shaqila Erbeliza",
   },
-  description:
-    "Creative developer focused on high-converting landing pages, scalable component libraries, and performance-first frontend in Next.js and Angular.",
-  applicationName: "Erbeliza Portfolio",
-  keywords: [
-    "Creative Developer",
-    "Frontend",
-    "Next.js",
-    "Angular",
-    "Design System",
-    "WordPress",
-    "SEO",
-    "Lighthouse Performance",
-    "Component Libraries",
-    "Web Performance",
-  ],
+  description,
   authors: [{ name: "Shaqila Erbeliza" }],
   creator: "Shaqila Erbeliza",
-  publisher: "Shaqila Erbeliza",
-  category: "technology",
-  alternates: {
-    canonical: "/",
-    languages: { en: "/" },
-  },
   openGraph: {
-    title: "Erbeliza — Creative Developer",
-    description:
-      "Creating high-converting landing pages and scalable component libraries that bridge design and engineering.",
+    title: "Shaqila Erbeliza, AI Engineer",
+    description,
     url: "/",
-    siteName: "Erbeliza",
+    siteName: "Shaqila Erbeliza",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/assets/projects/project-paper.webp",
-        width: 1200,
-        height: 630,
-        alt: "Erbeliza Portfolio",
-      },
-    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Erbeliza — Creative Developer",
-    description:
-      "Creating high-converting landing pages and scalable component libraries that bridge design and engineering.",
-    creator: "@shaqila",
-    images: ["/assets/projects/project-paper.webp"],
+    card: "summary",
+    title: "Shaqila Erbeliza, AI Engineer",
+    description,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-  referrer: "origin-when-cross-origin",
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-  },
+  robots: { index: true, follow: true },
 };
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+// Applies the saved theme before paint so there is no flash.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

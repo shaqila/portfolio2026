@@ -1,418 +1,279 @@
-"use client";
-import React, { useState, useEffect, useRef } from "react";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowUpRight,
-  ArrowRight,
-  Circle,
-  ArrowDown,
-} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import Pipeline from "@/components/Pipeline";
+import { aiProjects, contact, frontendProjects } from "@/content/site";
+
+const principles = [
+  "Label real cases before tuning prompts",
+  "The model reads, the code decides",
+  "Ship behind a flag",
+  "The interface is part of the agent",
+];
 
 export default function Home() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorVariant, setCursorVariant] = useState("default");
-  const heroRef = useRef(null);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    window.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
-
-  const assetBase = "/assets";
-
-  const projects = [
-    {
-      title: "PAPER",
-      year: "2025",
-      category: "Company Website",
-      description:
-        "Migration project transforming a legacy payment product website to Next.js with focus on SEO optimization and Lighthouse performance. Implemented modern UI components, improved page speed, and enhanced search visibility through strategic frontend architecture.",
-      image: `${assetBase}/projects/project-paper.webp`,
-      link: "https://paper.id/",
-    },
-    {
-      title: "AURORA",
-      year: "2025",
-      category: "Design System",
-      description:
-        "Aurora is Paper's comprehensive design system providing reusable Angular components for building consistent enterprise web applications. Streamlines development workflow through standardized UI patterns, component documentation, and strict design guidelines to ensure visual and functional consistency across all products.",
-      image: `${assetBase}/projects/project-designsystem.webp`,
-    },
-    {
-      title: "PIVOT PAYMENT",
-      year: "2025",
-      category: "Company Website",
-      description:
-        "Pivot Payment is a product website built with Next.js to introduce and explain the company’s payment solutions. The site focuses on clear information structure, interactive UI, and performance-focused frontend implementation to support product communication and user understanding.",
-      image: `${assetBase}/projects/project-pivot.webp`,
-      link: "https://pivot-payment.com/",
-    },
-    {
-      title: "PAPER UNFOLD",
-      year: "2025",
-      category: "Event Website",
-      description:
-        "An event website showcasing comprehensive event information, guest profiles, and photo galleries. Developed with Next.js featuring responsive design, optimized media loading, and intuitive navigation to deliver an engaging experience for attendees exploring event details and highlights.",
-      image: `${assetBase}/projects/project-paperunfold.webp`,
-      link: "https://paperunfold.id/",
-    },
-    {
-      title: "E-LEARNING PLATFORM",
-      year: "2024",
-      category: "Web Application",
-      description:
-        "Learning management system built with React and MUI component library. Converted high-fidelity Figma prototypes into production-ready components, implementing MUI theming for consistent styling. Built reusable course cards, tables, forms, and dashboards with responsive grid.",
-      image: `${assetBase}/projects/project-elearning.webp`,
-    },
-    {
-      title: "INGIGS",
-      year: "2023",
-      category: "Community Platform",
-      description:
-        "Community platform built with React functional components and hooks-based state management. Implemented dynamic routing, search/filter logic, and responsive layouts using Tailwind utilities. Optimized performance with code splitting and lazy loading.",
-      image: `${assetBase}/projects/project-ingigs.webp`,
-    },
-    {
-      title: "ONE DAY TO WRITE",
-      year: "2021-2022",
-      category: "Course Registration & Management System",
-      description:
-        "A full-stack Laravel application for managing writing course registrations and transactions. Built with customer-facing registration portal and admin dashboard for course management. Features automated enrollment workflows, email notifications, and comprehensive backend tools for managing users and transactions.",
-      image: `${assetBase}/projects/project-onedaytowrite.webp`,
-    },
-  ];
-
   return (
-    <div className="bg-[#0D0D0D] text-[#F0F0F0] overflow-x-hidden cursor-none">
-      {/* Custom Cursor */}
-      <div
-        className="fixed w-4 h-4 rounded-full border-2 border-[#F0F0F0] pointer-events-none z-[9999] mix-blend-difference transition-transform duration-150 hidden md:block"
-        style={{
-          left: `${mousePosition.x}px`,
-          top: `${mousePosition.y}px`,
-          transform: `translate(-50%, -50%) scale(${
-            cursorVariant === "hover" ? 3 : 1
-          })`,
-        }}
-      />
-
-      {/* Minimal Navbar */}
-      <nav className="fixed top-0 left-0 right-0 z-40 mix-blend-difference">
-        <div className="flex items-center justify-between px-6 md:px-12 py-8">
-          <div className="text-sm font-light tracking-widest font-mono">
-            ERBELIZA{" "}
-            <span className="text-xs">© {new Date().getFullYear()}</span>
-          </div>
-
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            onMouseEnter={() => setCursorVariant("hover")}
-            onMouseLeave={() => setCursorVariant("default")}
-            className="text-sm font-light tracking-widest hover:opacity-60 transition-opacity cursor-none font-mono"
-          >
-            {isMenuOpen ? "CLOSE" : "MENU"}
-          </button>
-        </div>
-      </nav>
-
-      {/* Full Screen Menu */}
-      <div
-        className={`fixed inset-0 bg-[#0D0D0D] z-50 transition-transform duration-700 cursor-none ${
-          isMenuOpen ? "translate-y-0" : "-translate-y-full"
-        }`}
-      >
-        <div className="h-full flex items-center justify-center">
-          <div className="space-y-6 md:space-y-8 text-center font-mono">
-            {["HOME", "ABOUT", "WORK", "CONTACT"].map((item, idx) => (
-              <a
-                key={idx}
-                href={`#${item.toLowerCase()}`}
-                onClick={() => setIsMenuOpen(false)}
-                className="block text-6xl md:text-8xl font-light tracking-tight hover:italic transition-all cursor-none"
-                onMouseEnter={() => setCursorVariant("hover")}
-                onMouseLeave={() => setCursorVariant("default")}
-              >
-                {item}
-              </a>
-            ))}
-          </div>
-        </div>
-        <button
-          onClick={() => setIsMenuOpen(false)}
-          onMouseEnter={() => setCursorVariant("hover")}
-          onMouseLeave={() => setCursorVariant("default")}
-          className="absolute top-8 right-12 text-sm font-light tracking-widest cursor-none font-mono"
-        >
-          CLOSE
-        </button>
-      </div>
-
-      {/* Hero Section */}
-      <section
-        ref={heroRef}
-        className="min-h-screen flex items-center justify-center relative px-6 md:px-12"
-      >
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#004D61] rounded-full filter blur-3xl opacity-20 animate-pulse" />
-          <div
-            className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#822659] rounded-full filter blur-3xl opacity-20 animate-pulse"
-            style={{ animationDelay: "1s" }}
-          />
-        </div>
-
-        <div className="relative text-center max-w-6xl">
-          <div className="mb-4 flex items-center justify-center gap-4">
-            <Circle className="w-2 h-2 fill-green-400 text-green-400 animate-pulse" />
-            <span className="text-xs tracking-widest text-gray-400 font-mono">
-              AVAILABLE FOR WORK
-            </span>
-          </div>
-
-          <h1 className="text-6xl md:text-9xl font-light tracking-tighter leading-none italic">
-            CREATIVE
-          </h1>
-          <h1 className="text-6xl md:text-9xl font-light mb-6 -mt-6 md:-mt-10 ml-4 tracking-tighter leading-none font-mono">
-            Developer
-          </h1>
-
-          <p className="text-lg md:text-xl font-light tracking-wide text-gray-400 max-w-2xl mx-auto mb-12">
-            Creating high-converting landing pages and scalable component
-            libraries that bridge design and engineering.
+    <>
+      <SiteHeader />
+      <main id="main">
+        {/* Hero */}
+        <section className="mx-auto max-w-5xl px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28">
+          <p className="mb-6 text-muted">
+            Shaqila Erbeliza, AI engineer.{" "}
+            <span className="text-accent">Open to new roles.</span>
           </p>
-
-          {/* <div className="flex items-center justify-center gap-8">
-            <a
-              href="#work"
-              className="group flex items-center gap-2 text-sm tracking-widest hover:opacity-60 transition-opacity cursor-none"
-              onMouseEnter={() => setCursorVariant("hover")}
-              onMouseLeave={() => setCursorVariant("default")}
+          <h1 className="max-w-4xl font-serif text-[2.6rem] leading-[1.05] font-normal tracking-tight text-balance sm:text-7xl">
+            I build AI agents that ops teams trust with{" "}
+            <em className="text-accent">real money</em>.
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+            The model reads, code checks, a person decides. Three years of
+            frontend before that.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <Link
+              href="/work/ops-assistant"
+              className="inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-5 font-medium text-accent-ink transition-opacity hover:opacity-90 active:opacity-80"
             >
-              EXPLORE PROJECTS
-              <ArrowUpRight className="w-4 h-4 group-hover:rotate-45 transition-transform" />
+              See the main case study
+            </Link>
+            <a
+              href={`mailto:${contact.email}`}
+              className="inline-flex min-h-12 items-center justify-center px-1 font-medium underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              Email me
             </a>
-          </div> */}
-        </div>
-
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2">
-          <div className="animate-bounce text-xs tracking-widest text-gray-600 flex items-center justify-center">
-            SCROLL
-            <ArrowDown className="w-4 h-4 ml-2" />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* About Section */}
-      <section
-        id="about"
-        className="min-h-screen flex items-center px-6 md:px-12 py-24 md:py-32"
-      >
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6 md:gap-16 items-center">
-          <div>
-            <div className="text-xs tracking-widest text-gray-500 mb-4">
-              ABOUT ME
+        {/* Featured AI work */}
+        <section
+          id="work"
+          aria-labelledby="work-title"
+          className="border-y border-line bg-surface"
+        >
+          <div className="mx-auto grid max-w-5xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            <div>
+              <h2 id="work-title" className="mb-2 text-sm text-muted">
+                Featured
+              </h2>
+              <h3 className="font-serif text-4xl leading-tight sm:text-5xl">
+                Ops Assistant
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed">
+                A Slack agent that helps a fintech ops team verify customer
+                payments.
+              </p>
+              <p className="mt-6 border-t border-line pt-6 text-muted">
+                In production since late 2026 · human approval on every case
+              </p>
+              <Link
+                href="/work/ops-assistant"
+                className="mt-6 inline-flex min-h-11 items-center font-medium underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+              >
+                Read the case study
+              </Link>
             </div>
-            <h2 className="text-5xl md:text-7xl font-light tracking-tighter mb-8 leading-tight">
-              Making the web
-              <span className="italic"> work beautifully</span>
-            </h2>
+            <figure>
+              <Pipeline />
+            </figure>
           </div>
+        </section>
 
-          <div className="space-y-6 text-gray-400 font-light text-base md:text-lg">
-            <p>
-              I bridge design and engineering to build high-quality web
-              products. I’ve worked on enterprise-scale design systems in
-              Angular and interactive experiences in Next.js, with a strong
-              focus on scalability and usability.
-            </p>
-            <p>
-              I adapt across modern frameworks and WordPress, choosing the right
-              tools based on the needs of each project.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 pt-8 border-t border-gray-800">
-              <div>
-                <div className="text-3xl md:text-4xl font-light text-[#F0F0F0] mb-2">
-                  3+
-                </div>
-                <div className="text-xs tracking-widest text-gray-500">
-                  YEARS EXP
-                </div>
-              </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-light text-[#F0F0F0] mb-2">
-                  90+
-                </div>
-                <div className="text-xs tracking-widest text-gray-500">
-                  LIGHTHOUSE SCORE
-                </div>
-              </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-light text-[#F0F0F0] mb-2">
-                  97+
-                </div>
-                <div className="text-xs tracking-widest text-gray-500">
-                  AHREFS SCORE
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="work" className="py-24 md:py-32 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-12 md:mb-20">
-            <div className="text-xs tracking-widest text-gray-500 mb-4">
-              SELECTED WORK
-            </div>
-            <h2 className="text-5xl md:text-7xl font-light tracking-tighter">
-              Featured Projects
-            </h2>
-          </div>
-
-          <div className="space-y-12 md:space-y-24">
-            {projects.map((project, idx) => {
-              const wrapperProps = {
-                className: "group block cursor-none",
-                onMouseEnter: () => setCursorVariant("hover"),
-                onMouseLeave: () => setCursorVariant("default"),
-              } as const;
-              const CardGrid = (
-                <div className="grid md:grid-cols-2 gap-4 md:gap-8 items-center">
-                  <div
-                    className={`order-1 ${idx % 2 === 0 ? "md:order-1" : "md:order-2"}`}
-                  >
-                    <div
-                      className="overflow-hidden"
-                      style={{
-                        aspectRatio: "16 / 9",
-                        backgroundImage: `url(${project.image})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        backgroundRepeat: "no-repeat",
-                      }}
-                    >
-                      <div className="w-full h-full" />
-                    </div>
-                  </div>
-
-                  <div
-                    className={`order-2 ${idx % 2 === 0 ? "md:order-2" : "md:order-1"}`}
-                  >
-                    <div className="text-xs tracking-widest text-gray-500 mb-4">
-                      {project.category} — {project.year}
-                    </div>
-                    <h3 className="text-5xl md:text-6xl font-light tracking-tighter mb-3 group-hover:italic transition-all">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-gray-500 font-light leading-relaxed mb-6 md:mb-8">
-                      {project.description}
-                    </p>
-                    {project.link && (
-                      <div className="flex items-center gap-2 text-sm tracking-widest group-hover:gap-4 transition-all duration-500 ease-out">
-                        VIEW PROJECT
-                        <span className="relative inline-block w-4 h-4">
-                          <ArrowUpRight className="w-4 h-4 transition-opacity duration-300 ease-out group-hover:opacity-0" />
-                          <ArrowRight className="w-4 h-4 group-hover:-translate-x-2 absolute inset-0 opacity-0 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:animate-[left-right_0.8s_ease-in-out_infinite]" />
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-
-              return project.link ? (
-                <a
-                  key={idx}
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  {...wrapperProps}
-                >
-                  {CardGrid}
-                </a>
-              ) : (
-                <div key={idx} {...wrapperProps}>
-                  {CardGrid}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section
-        id="contact"
-        className="min-h-screen flex items-center justify-center px-6 md:px-12 py-24 md:py-32"
-      >
-        <div className="text-center max-w-4xl">
-          <div className="text-xs tracking-widest text-gray-500 mb-8">
-            LET'S WORK TOGETHER
-          </div>
-          <h2 className="text-6xl md:text-8xl font-light tracking-tighter mb-12 leading-tight">
-            Got a project?
-            <br />
-            <span className="italic">Let's talk.</span>
+        {/* More AI work */}
+        <section
+          aria-labelledby="more-ai-title"
+          className="mx-auto max-w-5xl px-4 pt-16 sm:px-6 sm:pt-24"
+        >
+          <h2 id="more-ai-title" className="text-sm text-muted">
+            More AI work
           </h2>
+          <ul className="mt-6 grid gap-10 border-t border-line pt-10 md:grid-cols-3 md:gap-8">
+            {aiProjects.map((p) => (
+              <li key={p.title} className="flex flex-col">
+                <h3 className="font-serif text-2xl leading-tight">{p.title}</h3>
+                <p className="mt-1 text-sm text-muted">{p.meta}</p>
+                <p className="mt-4 leading-relaxed">{p.summary}</p>
+                <p className="mt-3 text-sm text-muted">{p.proof}</p>
+                <div className="mt-auto flex flex-wrap gap-x-5 pt-4">
+                  {p.caseStudy && (
+                    <Link
+                      href={p.caseStudy}
+                      className="inline-flex min-h-11 items-center font-medium underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
+                    >
+                      Case study
+                      <span className="sr-only">: {p.title}</span>
+                    </Link>
+                  )}
+                  {p.link && (
+                    <a
+                      href={p.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:decoration-ink"
+                    >
+                      {p.link.label}
+                      <span className="sr-only"> for {p.title}</span>
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-          <div
-            className="inline-block text-3xl md:text-5xl font-light tracking-tight hover:italic transition-all mb-16 cursor-none"
-            onMouseEnter={() => setCursorVariant("hover")}
-            onMouseLeave={() => setCursorVariant("default")}
+        {/* Principles */}
+        <section
+          aria-labelledby="principles-title"
+          className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24"
+        >
+          <h2
+            id="principles-title"
+            className="font-serif text-3xl leading-tight sm:text-4xl"
           >
-            shaqilaerbeliza@gmail.com
-          </div>
+            How I work
+          </h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+            {principles.map((p, i) => (
+              <li key={p} className="flex items-baseline gap-4 text-lg">
+                <span
+                  aria-hidden="true"
+                  className="font-serif text-2xl text-accent italic"
+                >
+                  {i + 1}
+                </span>
+                {p}
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-12 text-sm tracking-widest">
-            {[
-              { icon: <Github className="w-5 h-5" />, label: "GITHUB", href: "https://github.com/shaqila" },
-              { icon: <Linkedin className="w-5 h-5" />, label: "LINKEDIN", href: "https://www.linkedin.com/in/shaqila-erbeliza/" },
-              { icon: <Mail className="w-5 h-5" />, label: "EMAIL", href: "mailto:shaqilaerbeliza@gmail.com.com" },
-            ].map((social, idx) => (
+        {/* Frontend work */}
+        <section
+          aria-labelledby="frontend-title"
+          className="border-t border-line"
+        >
+          <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+            <h2
+              id="frontend-title"
+              className="font-serif text-3xl leading-tight sm:text-4xl"
+            >
+              Frontend, 2021 to 2025
+            </h2>
+            <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-8 lg:grid-cols-4">
+              {frontendProjects.map((p) => {
+                const body = (
+                  <>
+                    <div className="relative aspect-video overflow-hidden rounded-md border border-line bg-surface">
+                      <Image
+                        src={p.image}
+                        alt={`Screenshot of ${p.title}`}
+                        fill
+                        sizes="(min-width: 1024px) 240px, 50vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <h3 className="mt-3 font-semibold group-hover:text-accent">
+                      {p.title}
+                      {p.link && (
+                        <span className="sr-only"> (opens live site)</span>
+                      )}
+                    </h3>
+                    <p className="text-sm text-muted">{p.kind}</p>
+                  </>
+                );
+                return (
+                  <li key={p.title}>
+                    {p.link ? (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block"
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="group">{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* About */}
+        <section
+          id="about"
+          aria-labelledby="about-title"
+          className="border-t border-line bg-surface"
+        >
+          <div className="mx-auto grid max-w-5xl gap-6 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-[1fr_2fr]">
+            <h2
+              id="about-title"
+              className="font-serif text-3xl leading-tight sm:text-4xl"
+            >
+              About
+            </h2>
+            <div className="space-y-4 text-lg leading-relaxed">
+              <p>
+                Frontend engineer turned AI engineer. The hard part of AI in
+                production isn’t calling the model. It’s deciding what the
+                model may decide.
+              </p>
+              <p className="text-base text-muted">
+                TypeScript · Node · Next.js · React · Angular · Postgres ·
+                Claude API · MCP · Playwright · Docker
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section
+          id="contact"
+          aria-labelledby="contact-title"
+          className="mx-auto max-w-5xl px-4 py-20 sm:px-6 sm:py-28"
+        >
+          <h2
+            id="contact-title"
+            className="max-w-3xl font-serif text-4xl leading-tight sm:text-6xl"
+          >
+            Hiring for AI engineering?
+          </h2>
+          <a
+            href={`mailto:${contact.email}`}
+            className="mt-8 inline-block font-serif text-2xl break-all text-accent underline decoration-2 underline-offset-[6px] hover:opacity-80 sm:text-4xl"
+          >
+            {contact.email}
+          </a>
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+            <li>
               <a
-                key={idx}
-                href={social.href}
+                href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 hover:opacity-60 transition-opacity cursor-none"
-                onMouseEnter={() => setCursorVariant("hover")}
-                onMouseLeave={() => setCursorVariant("default")}
+                className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:decoration-ink"
               >
-                {social.icon}
-                <span className="text-xs">{social.label}</span>
+                LinkedIn
               </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-gray-900 py-10 md:py-12 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-xs tracking-widest text-gray-600">
-            ERBELIZA © {new Date().getFullYear()}. ALL RIGHTS RESERVED.
-          </div>
-          <div className="text-xs tracking-widest text-gray-600">
-            DEVELOPED WITH PASSION
-          </div>
-        </div>
-      </footer>
-    </div>
+            </li>
+            <li>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center underline decoration-line underline-offset-4 hover:decoration-ink"
+              >
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
