@@ -39,7 +39,7 @@ export default function OpsAssistantCaseStudy() {
     <>
       <SiteHeader />
       <main id="main">
-        <article className="mx-auto max-w-5xl px-4 sm:px-6">
+        <article className="mx-auto max-w-6xl px-4 sm:px-6">
           <CaseHeader
             title="Ops Assistant"
             summary="A Slack agent that helps an operations team verify customer payments, so they spend less time on manual checks."

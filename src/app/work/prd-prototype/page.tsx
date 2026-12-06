@@ -39,7 +39,7 @@ export default function PrdPrototypeCaseStudy() {
     <>
       <SiteHeader />
       <main id="main">
-        <article className="mx-auto max-w-5xl px-4 sm:px-6">
+        <article className="mx-auto max-w-6xl px-4 sm:px-6">
           <CaseHeader
             title="PRD to prototype"
             summary="Product managers share a spec in Claude and get a clickable prototype built from the company design system."

@@ -39,7 +39,7 @@ export default function SiteDoctorCaseStudy() {
     <>
       <SiteHeader />
       <main id="main">
-        <article className="mx-auto max-w-5xl px-4 sm:px-6">
+        <article className="mx-auto max-w-6xl px-4 sm:px-6">
           <CaseHeader
             title="Site Doctor AI"
             summary="Performance fixes drafted by Claude, and an honest answer on whether they worked."

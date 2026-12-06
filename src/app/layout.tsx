@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-// Newsreader: editorial serif for headlines, suits long-form case studies.
+// Bricolage Grotesque: a grotesque with some character for big headlines.
 // IBM Plex Sans: engineered but warm, readable body text.
-// IBM Plex Mono: only for pipeline/data labels, never headlines.
-const newsreader = Newsreader({
+// IBM Plex Mono: only for demo/system labels, never headlines.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-newsreader",
-  style: ["normal", "italic"],
+  weight: ["500", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 const plexSans = IBM_Plex_Sans({
@@ -65,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${bricolage.variable} ${plexSans.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>

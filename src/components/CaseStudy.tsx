@@ -20,7 +20,7 @@ export function CaseHeader({
       >
         Back to all work
       </Link>
-      <h1 className="mt-6 font-serif text-5xl leading-[1.05] tracking-tight sm:text-7xl">
+      <h1 className="mt-6 font-display text-6xl leading-[0.95] font-extrabold tracking-[-0.035em] sm:text-8xl">
         {title}
       </h1>
       <p className="mt-6 max-w-2xl text-xl leading-relaxed">{summary}</p>
@@ -42,7 +42,7 @@ export function Section({
   return (
     <section aria-labelledby={id} className="border-t border-line py-10 sm:py-14">
       <div className="grid gap-5 md:grid-cols-[12rem_1fr] md:gap-12">
-        <h2 id={id} className="font-serif text-2xl leading-tight sm:text-3xl">
+        <h2 id={id} className="font-display text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
           {title}
         </h2>
         <div className="min-w-0 space-y-4 text-lg leading-relaxed">
@@ -64,9 +64,9 @@ export function Decisions({
         <li key={d.title} className="grid grid-cols-[2rem_1fr] gap-2">
           <span
             aria-hidden="true"
-            className="font-serif text-2xl leading-7 text-accent italic"
+            className="font-mono text-sm leading-7 text-accent"
           >
-            {i + 1}
+            0{i + 1}
           </span>
           <p>
             <strong className="font-semibold">{d.title}.</strong>{" "}
@@ -94,7 +94,7 @@ export function Flow({
             <span
               aria-hidden="true"
               className={`absolute top-[1.15rem] -left-[5px] h-[9px] w-[9px] rounded-full ${
-                s.human ? "bg-accent" : "border border-line bg-bg"
+                s.human ? "bg-signal" : "border border-line bg-bg"
               }`}
             />
             <span
@@ -115,12 +115,12 @@ export function Flow({
 export function ClosingCta() {
   return (
     <section className="border-t border-line py-14 sm:py-20">
-      <p className="font-serif text-3xl leading-tight sm:text-4xl">
+      <p className="font-display text-3xl leading-tight font-bold tracking-tight sm:text-5xl">
         Want the longer version?
       </p>
       <a
         href={`mailto:${contact.email}`}
-        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-md bg-accent px-5 font-medium text-accent-ink transition-opacity hover:opacity-90 active:opacity-80"
+        className="mt-6 inline-flex min-h-12 items-center justify-center rounded-md bg-ink px-5 font-medium text-bg hover:opacity-85 active:opacity-70"
       >
         Email me
       </a>

@@ -9,11 +9,11 @@ const links = [
 
 export default function SiteHeader() {
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <header>
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-11 items-center font-serif text-lg font-medium hover:text-accent"
+          className="flex min-h-11 items-center font-display text-lg font-bold tracking-tight hover:text-accent"
         >
           Shaqila Erbeliza
         </Link>
